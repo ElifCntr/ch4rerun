@@ -1,0 +1,22 @@
+breakdown,bin,evaluated_boxes,matched,unmatched
+frame,0-24,22,0,22
+frame,25-49,25,0,25
+frame,50-74,25,0,25
+frame,75-99,25,0,25
+frame,100-124,25,2,23
+frame,125-149,25,1,24
+frame,150-810,657,372,285
+equiv_side_px,0-4,1,0,1
+equiv_side_px,4-8,209,10,199
+equiv_side_px,8-12,155,33,122
+equiv_side_px,12-16,96,70,26
+equiv_side_px,16-20,74,58,16
+equiv_side_px,20-24,91,69,22
+equiv_side_px,24-28,61,57,4
+equiv_side_px,28-32,44,33,11
+equiv_side_px,32-36,21,12,9
+equiv_side_px,36-40,52,33,19
+stationary_anchored,in run,25,25,0
+stationary_anchored,outside run,779,350,429
+stationary_pairwise,in run,762,375,387
+stationary_pairwise,outside run,42,0,42
