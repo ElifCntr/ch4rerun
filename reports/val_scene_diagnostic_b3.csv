@@ -36,5 +36,8 @@ r3d_18_seed3,meadow,false_positive_above_median,7,0,1,2,0,3,0,0,0,0,13
 r3d_18_seed3,gopro_fisheye,false_positive_above_median,0,0,0,0,0,0,0,0,0,0,0
 r3d_18_seed3,industrial,false_positive_above_median,15,0,0,0,0,0,0,0,0,0,15
 all,meadow,matched_drone,7,25,163,450,175,270,142,132,115,68,1547
+all,meadow,background,192261,32774,19131,6908,2497,2125,979,351,35,0,257061
 all,gopro_fisheye,matched_drone,26,24,51,48,27,32,66,101,0,0,375
+all,gopro_fisheye,background,272342,57173,37299,16446,9061,9061,5997,5115,3050,1840,417384
 all,industrial,matched_drone,81,139,173,117,145,276,322,446,763,0,2462
+all,industrial,background,20703,5272,3746,1756,669,599,306,197,107,24,33379

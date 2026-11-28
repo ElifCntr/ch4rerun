@@ -13,7 +13,10 @@ any mismatch. All passed. Artefacts:
 
 - `reports/val_scene_diagnostic.log`, every table below as generated
 - `reports/val_scene_diagnostic_b2.csv`, B2 per run, scene and video
-- `reports/val_scene_diagnostic_b3.csv`, B3 per run and scene, ten bands
+- `reports/val_scene_diagnostic_b3.csv`, B3 per run and scene, ten bands,
+  with matched drones and all background
+- `reports/val_scene_diagnostic_b6.csv`, B6 ties and tie-ordered AP, full
+  precision
 - `reports/val_scene_diagnostic_c.csv`, C breakdowns
 
 Inputs: `reports/val_final_scores.npz` (written by the 26 August val pass of
@@ -289,6 +292,7 @@ are not the validation videos, so B4 has no per-video breakdown.
 | r3d_18_seed2 | 7 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 0 | 10 |
 | r3d_18_seed3 | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 13 |
 | **matched drones, val** | 7 | 25 | 163 | 450 | 175 | 270 | 142 | 132 | 115 | 68 | 1,547 |
+| **background, val** | 192,261 | 32,774 | 19,131 | 6,908 | 2,497 | 2,125 | 979 | 351 | 35 | 0 | 257,061 |
 | training quota | 38 | 388 | 352 | 588 | 776 | 520 | 400 | 624 | 646 | 294 | 4,626 |
 | training drawn | 38 | 388 | 352 | 588 | 776 | 520 | 400 | 497 | 276 | 61 | 3,896 |
 | **training shortfall** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 127 | 370 | 233 | 730 |
@@ -300,6 +304,7 @@ so every band count is 0 for all twelve runs.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | false positives, every run | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **matched drones, val** | 26 | 24 | 51 | 48 | 27 | 32 | 66 | 101 | 0 | 0 | 375 |
+| **background, val** | 272,342 | 57,173 | 37,299 | 16,446 | 9,061 | 9,061 | 5,997 | 5,115 | 3,050 | 1,840 | 417,384 |
 | training quota | 2,292 | 1,536 | 1,438 | 890 | 636 | 384 | 920 | 674 | 622 | 530 | 9,922 |
 | training drawn | 2,292 | 1,536 | 1,438 | 890 | 636 | 384 | 920 | 674 | 622 | 530 | 9,922 |
 | **training shortfall** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -321,9 +326,139 @@ so every band count is 0 for all twelve runs.
 | r3d_18_seed2 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 43 |
 | r3d_18_seed3 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
 | **matched drones, val** | 81 | 139 | 173 | 117 | 145 | 276 | 322 | 446 | 763 | 0 | 2,462 |
+| **background, val** | 20,703 | 5,272 | 3,746 | 1,756 | 669 | 599 | 306 | 197 | 107 | 24 | 33,379 |
 | training quota | 242 | 280 | 338 | 600 | 814 | 1,062 | 580 | 484 | 154 | 648 | 5,202 |
 | training drawn | 242 | 280 | 338 | 600 | 814 | 1,062 | 580 | 484 | 154 | 648 | 5,202 |
 | **training shortfall** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### B3 share. Per cent of each band's validation background above the median
+
+Each cell is the false-positive count of B3 divided by the background count
+of the same band and scene, times 100, to three decimal places. A dash marks a
+band with no background. The total column is the scene's false positives over
+its whole background. Fisheye is 0.000 in every cell of every run and is not
+tabulated. Fisheye background bands 4 and 5 both hold 9,061 proposals; this
+was checked and is a coincidence of counts over disjoint value ranges
+(4.919e-05 to 6.2211e-05 and 6.2693e-05 to 8.8252e-05).
+
+**Meadow**
+
+| run | b0 | b1 | b2 | b3 | b4 | b5 | b6 | b7 | b8 | b9 | total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2d_single_seed1 | 0.076 | 0.024 | 0.016 | 0.014 | 0.000 | 0.094 | 0.000 | 0.000 | 0.000 | - | 0.063 |
+| 2d_single_seed2 | 0.005 | 0.000 | 0.000 | 0.014 | 0.000 | 0.094 | 0.000 | 0.000 | 0.000 | - | 0.005 |
+| 2d_single_seed3 | 0.051 | 0.009 | 0.026 | 0.014 | 0.000 | 0.094 | 0.000 | 0.000 | 0.000 | - | 0.042 |
+| 2d_tframe_logitavg_seed1 | 0.107 | 0.232 | 0.308 | 0.174 | 0.360 | 0.659 | 0.000 | 0.855 | 0.000 | - | 0.147 |
+| 2d_tframe_logitavg_seed2 | 0.057 | 0.430 | 0.319 | 0.203 | 0.441 | 0.941 | 0.000 | 0.000 | 0.000 | - | 0.139 |
+| 2d_tframe_logitavg_seed3 | 0.100 | 0.510 | 0.465 | 0.318 | 0.601 | 0.941 | 0.000 | 0.000 | 0.000 | - | 0.197 |
+| tsm_seed1 | 0.039 | 0.009 | 0.005 | 0.014 | 0.000 | 0.094 | 0.000 | 0.000 | 0.000 | - | 0.032 |
+| tsm_seed2 | 0.005 | 0.006 | 0.000 | 0.014 | 0.040 | 0.000 | 0.000 | 0.000 | 0.000 | - | 0.005 |
+| tsm_seed3 | 0.004 | 0.006 | 0.010 | 0.014 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | - | 0.005 |
+| r3d_18_seed1 | 0.003 | 0.000 | 0.000 | 0.029 | 0.000 | 0.094 | 0.000 | 0.000 | 0.000 | - | 0.004 |
+| r3d_18_seed2 | 0.004 | 0.000 | 0.000 | 0.014 | 0.000 | 0.094 | 0.000 | 0.000 | 0.000 | - | 0.004 |
+| r3d_18_seed3 | 0.004 | 0.000 | 0.005 | 0.029 | 0.000 | 0.141 | 0.000 | 0.000 | 0.000 | - | 0.005 |
+
+**Industrial**
+
+| run | b0 | b1 | b2 | b3 | b4 | b5 | b6 | b7 | b8 | b9 | total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2d_single_seed1 | 0.193 | 0.019 | 0.000 | 0.057 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.126 |
+| 2d_single_seed2 | 0.048 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.030 |
+| 2d_single_seed3 | 0.116 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.072 |
+| 2d_tframe_logitavg_seed1 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| 2d_tframe_logitavg_seed2 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| 2d_tframe_logitavg_seed3 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| tsm_seed1 | 0.087 | 0.038 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.060 |
+| tsm_seed2 | 0.019 | 0.000 | 0.027 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.015 |
+| tsm_seed3 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| r3d_18_seed1 | 0.053 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.033 |
+| r3d_18_seed2 | 0.208 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.129 |
+| r3d_18_seed3 | 0.072 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.045 |
+
+### B5. Proposal ceiling per validation video
+
+Evaluated boxes are `gt_boxes_in_valid_window` and matched boxes `gt_matched`
+in `reports/extraction_stats.csv`. Matched equals the positive count in the
+score file for every video, the evaluated sums equal `n_gt_by_scene`, and the
+scene ceilings equal the committed per-scene ceilings; all asserted. Ceilings
+to four decimal places.
+
+| scene | video | evaluated boxes | matched | ceiling |
+| --- | ---: | ---: | ---: | ---: |
+| meadow | GOPR5843_002 | 389 | 118 | 0.3033 |
+| meadow | GOPR5843_005 | 524 | 480 | 0.9160 |
+| meadow | GOPR5846_002 | 629 | 580 | 0.9221 |
+| meadow | GOPR5846_005 | 379 | 369 | 0.9736 |
+| **meadow** | all | 1921 | 1547 | 0.8053 |
+| gopro_fisheye | gopro_005 | 804 | 375 | 0.4664 |
+| **gopro_fisheye** | all | 804 | 375 | 0.4664 |
+| industrial | 2019_11_14_C0001_3922_matrice | 2517 | 2462 | 0.9781 |
+| **industrial** | all | 2517 | 2462 | 0.9781 |
+
+### B6. Ties at the maximum score, and AP under tie order
+
+The softmax scores saturate, so distinct proposals share identical scores,
+including exactly 1.0. The committed AP orders each tie by position in the
+score file, under the stable sort at `src/metrics.py:73`. Here every tie in
+the ranking, not only the tie at the maximum, is reordered positives first
+(the upper bound over tie orders) and negatives first (the lower bound). The
+committed AP lies inside those bounds in every row, which is asserted. "Mixed-
+label tie groups" counts distinct score values held by at least one positive
+and at least one negative, at any rank. The `all` row pools the three scenes,
+so it also counts ties between proposals of different scenes and can exceed
+the sum of the scene rows. AP to six decimal places; full precision in
+`reports/val_scene_diagnostic_b6.csv`.
+
+| run | scene | maximum score | positives at max | negatives at max | mixed-label tie groups, any score | negatives in them | committed AP | AP ties positives first | AP ties negatives first | spread |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2d_single_seed1 | meadow | 1.0000000000 | 30 | 0 | 10 | 11 | 0.545062 | 0.545075 | 0.545060 | 0.000014 |
+| 2d_single_seed1 | gopro_fisheye | 1.0000000000 | 49 | 0 | 0 | 0 | 0.465262 | 0.465262 | 0.465262 | 0.000000 |
+| 2d_single_seed1 | industrial | 0.9999996424 | 1 | 0 | 4 | 4 | 0.941703 | 0.941709 | 0.941703 | 0.000006 |
+| 2d_single_seed1 | all | 1.0000000000 | 79 | 0 | 52 | 53 | 0.716043 | 0.716053 | 0.716040 | 0.000013 |
+| 2d_single_seed2 | meadow | 0.9999989271 | 1 | 0 | 1 | 1 | 0.666540 | 0.666540 | 0.666540 | 0.000000 |
+| 2d_single_seed2 | gopro_fisheye | 0.9999957085 | 1 | 0 | 0 | 0 | 0.463620 | 0.463620 | 0.463620 | 0.000000 |
+| 2d_single_seed2 | industrial | 0.9999428988 | 1 | 0 | 0 | 0 | 0.965782 | 0.965782 | 0.965782 | 0.000000 |
+| 2d_single_seed2 | all | 0.9999989271 | 1 | 0 | 4 | 4 | 0.770826 | 0.770826 | 0.770826 | 0.000000 |
+| 2d_single_seed3 | meadow | 0.9999991655 | 1 | 0 | 5 | 5 | 0.574322 | 0.574328 | 0.574319 | 0.000009 |
+| 2d_single_seed3 | gopro_fisheye | 0.9999996424 | 1 | 0 | 0 | 0 | 0.465798 | 0.465798 | 0.465798 | 0.000000 |
+| 2d_single_seed3 | industrial | 0.9999750853 | 1 | 0 | 1 | 1 | 0.956929 | 0.956930 | 0.956929 | 0.000001 |
+| 2d_single_seed3 | all | 0.9999996424 | 1 | 0 | 21 | 22 | 0.732298 | 0.732300 | 0.732297 | 0.000003 |
+| 2d_tframe_logitavg_seed1 | meadow | 1.0000000000 | 644 | 182 | 121 | 637 | 0.475025 | 0.534083 | 0.388507 | 0.145577 |
+| 2d_tframe_logitavg_seed1 | gopro_fisheye | 1.0000000000 | 355 | 2 | 3 | 4 | 0.464563 | 0.464587 | 0.452251 | 0.012336 |
+| 2d_tframe_logitavg_seed1 | industrial | 1.0000000000 | 986 | 0 | 7 | 7 | 0.973427 | 0.973446 | 0.973419 | 0.000026 |
+| 2d_tframe_logitavg_seed1 | all | 1.0000000000 | 1985 | 184 | 263 | 876 | 0.702723 | 0.716574 | 0.627915 | 0.088659 |
+| 2d_tframe_logitavg_seed2 | meadow | 1.0000000000 | 44 | 0 | 7 | 7 | 0.568477 | 0.568593 | 0.568439 | 0.000154 |
+| 2d_tframe_logitavg_seed2 | gopro_fisheye | 1.0000000000 | 122 | 0 | 0 | 0 | 0.466006 | 0.466006 | 0.466006 | 0.000000 |
+| 2d_tframe_logitavg_seed2 | industrial | 0.9999997616 | 1 | 0 | 1 | 1 | 0.975638 | 0.975638 | 0.975638 | 0.000000 |
+| 2d_tframe_logitavg_seed2 | all | 1.0000000000 | 166 | 0 | 34 | 34 | 0.768320 | 0.768346 | 0.768310 | 0.000036 |
+| 2d_tframe_logitavg_seed3 | meadow | 1.0000000000 | 71 | 0 | 7 | 7 | 0.498594 | 0.498644 | 0.498567 | 0.000077 |
+| 2d_tframe_logitavg_seed3 | gopro_fisheye | 1.0000000000 | 140 | 0 | 0 | 0 | 0.465605 | 0.465605 | 0.465605 | 0.000000 |
+| 2d_tframe_logitavg_seed3 | industrial | 1.0000000000 | 3 | 0 | 0 | 0 | 0.977387 | 0.977387 | 0.977387 | 0.000000 |
+| 2d_tframe_logitavg_seed3 | all | 1.0000000000 | 214 | 0 | 40 | 42 | 0.751001 | 0.751011 | 0.750992 | 0.000018 |
+| tsm_seed1 | meadow | 1.0000000000 | 277 | 1 | 20 | 23 | 0.597452 | 0.598171 | 0.595433 | 0.002739 |
+| tsm_seed1 | gopro_fisheye | 1.0000000000 | 215 | 0 | 0 | 0 | 0.466401 | 0.466401 | 0.466401 | 0.000000 |
+| tsm_seed1 | industrial | 1.0000000000 | 107 | 0 | 3 | 3 | 0.959899 | 0.959901 | 0.959898 | 0.000003 |
+| tsm_seed1 | all | 1.0000000000 | 599 | 1 | 44 | 48 | 0.753278 | 0.753514 | 0.752356 | 0.001158 |
+| tsm_seed2 | meadow | 1.0000000000 | 46 | 0 | 1 | 1 | 0.650867 | 0.650877 | 0.650850 | 0.000027 |
+| tsm_seed2 | gopro_fisheye | 0.9999998808 | 8 | 0 | 0 | 0 | 0.466347 | 0.466347 | 0.466347 | 0.000000 |
+| tsm_seed2 | industrial | 0.9999971390 | 1 | 0 | 1 | 1 | 0.971174 | 0.971174 | 0.971174 | 0.000000 |
+| tsm_seed2 | all | 1.0000000000 | 46 | 0 | 3 | 3 | 0.787695 | 0.787706 | 0.787691 | 0.000015 |
+| tsm_seed3 | meadow | 1.0000000000 | 4 | 0 | 0 | 0 | 0.672029 | 0.672029 | 0.672029 | 0.000000 |
+| tsm_seed3 | gopro_fisheye | 0.9999998808 | 3 | 0 | 0 | 0 | 0.466325 | 0.466325 | 0.466325 | 0.000000 |
+| tsm_seed3 | industrial | 0.9999921322 | 1 | 0 | 0 | 0 | 0.976277 | 0.976277 | 0.976277 | 0.000000 |
+| tsm_seed3 | all | 1.0000000000 | 4 | 0 | 5 | 8 | 0.797465 | 0.797465 | 0.797465 | 0.000000 |
+| r3d_18_seed1 | meadow | 1.0000000000 | 4 | 0 | 3 | 3 | 0.751335 | 0.751342 | 0.751335 | 0.000007 |
+| r3d_18_seed1 | gopro_fisheye | 1.0000000000 | 49 | 0 | 0 | 0 | 0.465803 | 0.465803 | 0.465803 | 0.000000 |
+| r3d_18_seed1 | industrial | 1.0000000000 | 5 | 0 | 6 | 6 | 0.949623 | 0.949626 | 0.949622 | 0.000004 |
+| r3d_18_seed1 | all | 1.0000000000 | 58 | 0 | 15 | 15 | 0.799956 | 0.799958 | 0.799954 | 0.000005 |
+| r3d_18_seed2 | meadow | 1.0000000000 | 319 | 1 | 21 | 21 | 0.741889 | 0.742586 | 0.739649 | 0.002937 |
+| r3d_18_seed2 | gopro_fisheye | 1.0000000000 | 100 | 0 | 0 | 0 | 0.466331 | 0.466331 | 0.466331 | 0.000000 |
+| r3d_18_seed2 | industrial | 1.0000000000 | 78 | 0 | 19 | 19 | 0.909189 | 0.909194 | 0.909176 | 0.000019 |
+| r3d_18_seed2 | all | 1.0000000000 | 497 | 1 | 57 | 58 | 0.773377 | 0.773605 | 0.772422 | 0.001183 |
+| r3d_18_seed3 | meadow | 1.0000000000 | 7 | 0 | 3 | 3 | 0.741924 | 0.741937 | 0.741922 | 0.000015 |
+| r3d_18_seed3 | gopro_fisheye | 1.0000000000 | 48 | 0 | 0 | 0 | 0.466111 | 0.466111 | 0.466111 | 0.000000 |
+| r3d_18_seed3 | industrial | 1.0000000000 | 12 | 0 | 2 | 2 | 0.956219 | 0.956220 | 0.956219 | 0.000001 |
+| r3d_18_seed3 | all | 1.0000000000 | 67 | 0 | 6 | 6 | 0.799242 | 0.799243 | 0.799240 | 0.000003 |
 
 ### What B shows, stated as observation
 
@@ -339,6 +474,17 @@ so every band count is 0 for all twelve runs.
   in full (38 of 38).
 - Every industrial false positive above the median lies in bands 0 to 3, and
   the industrial draw has no shortfall in any band.
+- As a share of band background, meadow false positives above the median
+  are at most 0.941 per cent of any band (Arm 2, band 5) and at most 0.197 per
+  cent of the scene's background in any run (B3 share).
+- `GOPR5843_002` has a proposal ceiling of 0.3033, against 0.9160 to 0.9736
+  for the other three meadow videos (B5).
+- Tie order is immaterial to four decimal places in most runs. It is not in
+  `2d_tframe_logitavg_seed1`, which has 182 meadow negatives scoring exactly
+  1.0 tied with 644 positives: its meadow AP ranges from 0.388507 to 0.534083
+  across tie orders against a committed 0.475025, and its pooled AP from
+  0.627915 to 0.716574 against 0.702723. The next largest meadow spreads are
+  0.002937 (`r3d_18_seed2`) and 0.002739 (`tsm_seed1`) (B6).
 - The meadow false positives of Arm 2 sit mainly in `GOPR5843_005` in all
   three seeds; those of Arms 1 and 3 sit mainly in `GOPR5843_002` where
   counts exceed 20.
@@ -389,6 +535,16 @@ By equivalent side, `sqrt(w * h)` in px as recorded in
 | 36-40 | 52 | 33 | 19 | 0.365 |
 | **total** | 804 | 375 | 429 | 0.534 |
 
+Frame index crossed with equivalent side, evaluated boxes and those with no
+proposal at 0.5. Frames 3 to 149 and 150 to 806, the last evaluated centre:
+
+| frames | under 12 px evaluated | under 12 px unmatched | 12 px and over evaluated | 12 px and over unmatched |
+| --- | ---: | ---: | ---: | ---: |
+| 3-149 | 147 | 144 | 0 | 0 |
+| 150-806 | 218 | 178 | 439 | 107 |
+
+No box on frames 3 to 149 has an equivalent side of 12 px or more.
+
 By stationarity. The committed measurement,
 `reports/item_d_stationarity_tracks.csv` from `tools/measure_stationarity.py`,
 records for each track only its **longest** run under each definition, so "in a
@@ -423,6 +579,13 @@ committed values: on meadow, seed 3 is the median-AP seed of both Arm 2
 (0.4750, 0.5685, 0.4986 for seeds 1 to 3) and Arm 4 (0.7513345, 0.7418886,
 0.7419236), from `reports/val_final_results.json`. Arm 4 seeds 2 and 3 differ
 by 3.5e-05 in meadow AP, so its median seed is decided by that margin.
+
+That premise holds for the committed tie order only (B6). Positives first,
+Arm 2 seed 1 rises to 0.534083, above seed 3's upper bound of 0.498644, and
+the Arm 2 median seed becomes seed 1. For Arm 4, seed 2's range
+(0.739649 to 0.742586) contains seed 3's (0.741922 to 0.741937), so the
+median seed between them depends on tie order. The choice of seeds for D is
+therefore not determined by the scores alone.
 
 ## Unavailable
 

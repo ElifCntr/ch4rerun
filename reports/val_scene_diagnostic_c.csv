@@ -16,6 +16,10 @@ equiv_side_px,24-28,61,57,4
 equiv_side_px,28-32,44,33,11
 equiv_side_px,32-36,21,12,9
 equiv_side_px,36-40,52,33,19
+frame_x_side,3-149 | under 12 px,147,3,144
+frame_x_side,3-149 | 12 px and over,0,0,0
+frame_x_side,150-806 | under 12 px,218,40,178
+frame_x_side,150-806 | 12 px and over,439,332,107
 stationary_anchored,in run,25,25,0
 stationary_anchored,outside run,779,350,429
 stationary_pairwise,in run,762,375,387
