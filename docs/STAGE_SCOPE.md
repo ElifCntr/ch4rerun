@@ -175,6 +175,15 @@ stop well before epoch 20, so the second learning-rate step never fires; the 3D
 arm converges by epoch 2 and never reaches the first. The appendix run table
 carries best epoch and stopping epoch for every run so this is visible.
 
+*Superseded 1 December 2026, by `reports/epoch_traces.md`. The clause "the 3D
+arm converges by epoch 2 and never reaches the first" is not consistent with
+the per-epoch record. The three pretrained `r3d_18` runs selected epochs 5, 8
+and 5 and stopped at epochs 10, 13 and 10. `r3d_18_seed2` trained epochs 11 to
+13 at the first-step rate of 1e-4; seeds 1 and 3 stopped at epoch 10, which
+trained at 1e-3, so neither trained an epoch past the first step. The statement
+that no run reaches the second step stands. The original text above is left
+unchanged.*
+
 **Weights fault, 22 August, and the guard that now prevents it.** The first
 nine runs trained **from scratch**. `tools/epoch_timing.py` builds every arm
 with `weights=None`, which is correct for a timing stub, and `train_arm.py`
@@ -275,6 +284,12 @@ pretrained comparisons for the three 2D arms are same-regime and stand. The
 `r3d_18` cell crosses regimes and is reported with that named: no evidence is
 found that Kinetics pretraining helps the 3D arm, 0.7929 +/- 0.0098 coin-toss
 against 0.7909 +/- 0.0151 constant-flip, heavily overlapping at three seeds.
+
+*Superseded 1 December 2026, by grouped AP in `reports/results_tables.md`
+(Table R8 and the comparison with the committed matrix reports). The two
+values quoted above are on the original computation. With tied scores grouped
+they are 0.7923 +/- 0.0099 coin-toss against 0.7909 +/- 0.0152 constant-flip.
+The original text above is left unchanged.*
 
 Judgement, one seed, stated as such: the only measurement of the fix's effect,
 `runs_flipfix/2d_single_seed2` at full val AP 0.7522 against 0.7708 for the
