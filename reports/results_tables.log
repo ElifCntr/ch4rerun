@@ -1,0 +1,261 @@
+### Table R1. Proposal ceiling
+
+Fraction of evaluated ground-truth boxes with at least one proposal labelled positive (coverage >= 0.5, greedy one-to-one), pooled and per scene. Evaluated boxes exclude the first three and last four decoded frames of each video. No classifier can exceed these values. Validation: `runs/<tag>/summary.json`, identical in all 24 runs. Test: `reports/test_final_results.json`.
+
+| split | scope | evaluated boxes | boxes with a positive proposal | ceiling |
+| --- | --- | ---: | ---: | ---: |
+| validation | pooled | 5,242 | 4,384 | 0.8363 |
+| validation | fisheye | 804 | 375 | 0.4664 |
+| validation | industrial | 2,517 | 2,462 | 0.9781 |
+| validation | meadow | 1,921 | 1,547 | 0.8053 |
+| test | pooled | 6,877 | 6,120 | 0.8899 |
+| test | fisheye | 671 | 627 | 0.9344 |
+| test | industrial | 4,642 | 4,036 | 0.8695 |
+| test | meadow | 1,564 | 1,457 | 0.9316 |
+
+### Table R2. Validation AP by arm, pooled
+
+Grouped AP, pooled over the three evaluated scenes, per seed, with the mean and sample standard deviation over seeds, the pooled proposal ceiling (Table R1) and the share of the ceiling the mean reaches. Validation values are from the training pass: the full uncapped validation pass that `tools/train_arm.py` runs once at each run's selected checkpoint (`runs*/<tag>/val_scores.npz`), the pass on which the operating thresholds were selected. For Arm 2 seed 1 the range of the original computation over tie orders is given in brackets beside its grouped value (Table R7).
+
+| arm | seed 1 | seed 2 | seed 3 | mean | sd | ceiling | headroom used |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arm 1, 2d_single | 0.7160 | 0.7708 | 0.7323 | 0.7397 | 0.0281 | 0.8363 | 88.4% |
+| Arm 2, 2d_tframe_logitavg | 0.6827 [0.6279, 0.7166] | 0.7683 | 0.7510 | 0.7340 | 0.0453 | 0.8363 | 87.8% |
+| Arm 3, tsm | 0.7533 | 0.7877 | 0.7975 | 0.7795 | 0.0232 | 0.8363 | 93.2% |
+| Arm 4, r3d_18 | 0.8000 | 0.7734 | 0.7992 | 0.7909 | 0.0152 | 0.8363 | 94.6% |
+
+### Table R3. Validation AP by scene
+
+Grouped AP per scene, mean and sample standard deviation over three seeds, and the gap from the mean to the scene's proposal ceiling (Table R1). A small gap means the scene is proposal-limited, a large one classifier-limited. Validation values are from the training pass: the full uncapped validation pass that `tools/train_arm.py` runs once at each run's selected checkpoint (`runs*/<tag>/val_scores.npz`), the pass on which the operating thresholds were selected. The per-seed values behind each mean and sd are in Table A2; for Arm 2 seed 1 the tie-order range of the original computation is in Table R7.
+
+| arm | fisheye mean | sd | ceiling minus mean | industrial mean | sd | ceiling minus mean | meadow mean | sd | ceiling minus mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| proposal ceiling | 0.4664 |  |  | 0.9781 |  |  | 0.8053 |  |  |
+| Arm 1, 2d_single | 0.4649 | 0.0011 | 0.0015 | 0.9548 | 0.0122 | 0.0233 | 0.5953 | 0.0634 | 0.2100 |
+| Arm 2, 2d_tframe_logitavg | 0.4646 | 0.0021 | 0.0018 | 0.9755 | 0.0020 | 0.0027 | 0.5084 | 0.0559 | 0.2970 |
+| Arm 3, tsm | 0.4664 | 0.0000 | 0.0001 | 0.9691 | 0.0084 | 0.0090 | 0.6402 | 0.0383 | 0.1651 |
+| Arm 4, r3d_18 | 0.4661 | 0.0003 | 0.0003 | 0.9383 | 0.0255 | 0.0398 | 0.7451 | 0.0054 | 0.0602 |
+
+### Table R4. Test AP by arm, pooled
+
+Grouped AP, pooled over the three evaluated scenes, per seed, with the mean and sample standard deviation over seeds, the pooled proposal ceiling (Table R1) and the share of the ceiling the mean reaches. Test values are from the single test pass of 4 September 2026 (`reports/test_final_scores.npz`), taken from `reports/tie_robust_ap.csv`. For Arm 2 seed 1 the range of the original computation over tie orders is given in brackets beside its grouped value (Table R7).
+
+| arm | seed 1 | seed 2 | seed 3 | mean | sd | ceiling | headroom used |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arm 1, 2d_single | 0.7323 | 0.7638 | 0.7721 | 0.7561 | 0.0210 | 0.8899 | 85.0% |
+| Arm 2, 2d_tframe_logitavg | 0.6361 [0.5575, 0.6848] | 0.7144 | 0.7094 | 0.6866 | 0.0438 | 0.8899 | 77.2% |
+| Arm 3, tsm | 0.7098 | 0.7405 | 0.7592 | 0.7365 | 0.0249 | 0.8899 | 82.8% |
+| Arm 4, r3d_18 | 0.8193 | 0.8062 | 0.8155 | 0.8137 | 0.0068 | 0.8899 | 91.4% |
+
+### Table R5. Test AP by scene
+
+Grouped AP per scene, mean and sample standard deviation over three seeds, and the gap from the mean to the scene's proposal ceiling (Table R1). A small gap means the scene is proposal-limited, a large one classifier-limited. Test values are from the single test pass of 4 September 2026 (`reports/test_final_scores.npz`), taken from `reports/tie_robust_ap.csv`. The per-seed values behind each mean and sd are in Table A2; for Arm 2 seed 1 the tie-order range of the original computation is in Table R7.
+
+| arm | fisheye mean | sd | ceiling minus mean | industrial mean | sd | ceiling minus mean | meadow mean | sd | ceiling minus mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| proposal ceiling | 0.9344 |  |  | 0.8695 |  |  | 0.9316 |  |  |
+| Arm 1, 2d_single | 0.9344 | 0.0000 | 0.0001 | 0.6656 | 0.0342 | 0.2039 | 0.9014 | 0.0026 | 0.0302 |
+| Arm 2, 2d_tframe_logitavg | 0.9344 | 0.0000 | 0.0000 | 0.5749 | 0.0582 | 0.2946 | 0.8650 | 0.0207 | 0.0666 |
+| Arm 3, tsm | 0.9344 | 0.0000 | 0.0000 | 0.6269 | 0.0457 | 0.2425 | 0.9019 | 0.0085 | 0.0296 |
+| Arm 4, r3d_18 | 0.9334 | 0.0010 | 0.0010 | 0.7604 | 0.0087 | 0.1090 | 0.9176 | 0.0030 | 0.0140 |
+
+### Table R6. Validation to test, arm means
+
+Grouped AP, mean over three seeds, on validation and on test, and the difference. Validation values are from the training pass: the full uncapped validation pass that `tools/train_arm.py` runs once at each run's selected checkpoint (`runs*/<tag>/val_scores.npz`), the pass on which the operating thresholds were selected. Test values are from the single test pass of 4 September 2026 (`reports/test_final_scores.npz`), taken from `reports/tie_robust_ap.csv`. The two splits differ in scene mix and in per-scene ceiling (Table R1), so the pooled difference is not separable from the scene mixture. The means are those of Tables R2 to R5, where their derivation from the seeds is checked.
+
+| arm | pooled val | test | test minus val | fisheye val | test | test minus val | industrial val | test | test minus val | meadow val | test | test minus val |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arm 1, 2d_single | 0.7397 | 0.7561 | +0.0164 | 0.4649 | 0.9344 | +0.4695 | 0.9548 | 0.6656 | -0.2892 | 0.5953 | 0.9014 | +0.3061 |
+| Arm 2, 2d_tframe_logitavg | 0.7340 | 0.6866 | -0.0474 | 0.4646 | 0.9344 | +0.4698 | 0.9755 | 0.5749 | -0.4006 | 0.5084 | 0.8650 | +0.3566 |
+| Arm 3, tsm | 0.7795 | 0.7365 | -0.0430 | 0.4664 | 0.9344 | +0.4681 | 0.9691 | 0.6269 | -0.3422 | 0.6402 | 0.9019 | +0.2618 |
+| Arm 4, r3d_18 | 0.7909 | 0.8137 | +0.0228 | 0.4661 | 0.9334 | +0.4674 | 0.9383 | 0.7604 | -0.1779 | 0.7451 | 0.9176 | +0.1725 |
+
+### Table R7. Arm 2, 2d_tframe_logitavg, seed 1: grouped AP and the tie-order range of the original computation
+
+This run's scores saturate at 1.0 for many proposals of both labels, so the original computation, which ranks tied scores in score-file order, depends on that order. The range runs from ties ordered negatives first to positives first. Grouped AP is not a tie order and can lie slightly above the range (`reports/tie_robust_ap.md`, section 2). Validation values are from the training pass: the full uncapped validation pass that `tools/train_arm.py` runs once at each run's selected checkpoint (`runs*/<tag>/val_scores.npz`), the pass on which the operating thresholds were selected. Test values are from the single test pass of 4 September 2026 (`reports/test_final_scores.npz`), taken from `reports/tie_robust_ap.csv`.
+
+| split | scope | grouped | original, as committed | original, negatives first | original, positives first | range width |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| validation | pooled | 0.6827 | 0.7027 | 0.6279 | 0.7166 | 0.0887 |
+| validation | fisheye | 0.4621 | 0.4646 | 0.4523 | 0.4646 | 0.0123 |
+| validation | industrial | 0.9734 | 0.9734 | 0.9734 | 0.9734 | 0.0000 |
+| validation | meadow | 0.4580 | 0.4750 | 0.3885 | 0.5341 | 0.1456 |
+| test | pooled | 0.6361 | 0.6436 | 0.5575 | 0.6848 | 0.1273 |
+| test | fisheye | 0.9344 | 0.9344 | 0.9344 | 0.9344 | 0.0000 |
+| test | industrial | 0.5079 | 0.5437 | 0.4346 | 0.5644 | 0.1298 |
+| test | meadow | 0.8428 | 0.8642 | 0.7614 | 0.8824 | 0.1210 |
+
+### Table R8. Pretrained against from-scratch, validation
+
+Grouped AP, mean over three seeds, for the twelve pretrained and the twelve from-scratch runs. Validation values are from the training pass: the full uncapped validation pass that `tools/train_arm.py` runs once at each run's selected checkpoint (`runs*/<tag>/val_scores.npz`), the pass on which the operating thresholds were selected. No test pass exists for the from-scratch runs. The `r3d_18` row crosses flip regimes: its pretrained runs were trained under the constant flip and its from-scratch runs under the honoured coin toss (`docs/STAGE_SCOPE.md`, the flip regime ruling of 30 August 2026); the other three rows are same-regime. Per-seed values are in Table A2.
+
+| arm | flip regime, pretrained | flip regime, scratch | pooled pretrained | scratch | pretrained minus scratch | fisheye pretrained | scratch | pretrained minus scratch | industrial pretrained | scratch | pretrained minus scratch | meadow pretrained | scratch | pretrained minus scratch |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arm 1, 2d_single | constant | constant | 0.7397 | 0.7572 | -0.0175 | 0.4649 | 0.4189 | +0.0460 | 0.9548 | 0.9737 | -0.0189 | 0.5953 | 0.5919 | +0.0034 |
+| Arm 2, 2d_tframe_logitavg | constant | constant | 0.7340 | 0.6946 | +0.0394 | 0.4646 | 0.3013 | +0.1633 | 0.9755 | 0.9743 | +0.0012 | 0.5084 | 0.4130 | +0.0953 |
+| Arm 3, tsm | constant | constant | 0.7795 | 0.7907 | -0.0113 | 0.4664 | 0.4314 | +0.0350 | 0.9691 | 0.9774 | -0.0083 | 0.6402 | 0.6658 | -0.0256 |
+| Arm 4, r3d_18 | constant | coin-toss | 0.7909 | 0.7923 | -0.0014 | 0.4661 | 0.4469 | +0.0192 | 0.9383 | 0.9737 | -0.0354 | 0.7451 | 0.6674 | +0.0776 |
+
+### Table R9. Training behaviour, pretrained runs
+
+Selected (best) epoch, stopping epoch, subset AP at the selected epoch, full validation AP, their gap, and the plateau spread (sample standard deviation of subset AP over the last five epochs, which are the five after the selected epoch in every run). **Both subset AP and full AP are on the original computation, not grouped**, because the per-epoch subset scores were not saved and subset AP cannot be recomputed with ties grouped (`reports/epoch_traces.md`, A5); full AP is kept on the same computation so that the gap compares like with like. Full AP is from the training-pass validation file. Sources: `runs/<tag>/summary.json` and `runs/<tag>/epochs.csv`. The per-epoch subset AP behind each plateau spread is displayed in `reports/epoch_traces.md`, A2.
+
+| run | best | stop | subset AP | full AP | subset minus full | plateau spread |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arm 1, 2d_single, seed 1 | 4 | 9 | 0.7098 | 0.7160 | -0.0062 | 0.0461 |
+| Arm 1, 2d_single, seed 2 | 1 | 6 | 0.7649 | 0.7708 | -0.0059 | 0.0363 |
+| Arm 1, 2d_single, seed 3 | 1 | 6 | 0.7292 | 0.7323 | -0.0031 | 0.0213 |
+| Arm 2, 2d_tframe_logitavg, seed 1 | 9 | 14 | 0.6821 | 0.7027 | -0.0206 | 0.0056 |
+| Arm 2, 2d_tframe_logitavg, seed 2 | 1 | 6 | 0.7599 | 0.7683 | -0.0084 | 0.0253 |
+| Arm 2, 2d_tframe_logitavg, seed 3 | 1 | 6 | 0.7431 | 0.7510 | -0.0079 | 0.0235 |
+| Arm 3, tsm, seed 1 | 7 | 12 | 0.7524 | 0.7533 | -0.0009 | 0.0133 |
+| Arm 3, tsm, seed 2 | 1 | 6 | 0.7856 | 0.7877 | -0.0021 | 0.0231 |
+| Arm 3, tsm, seed 3 | 1 | 6 | 0.7934 | 0.7975 | -0.0041 | 0.0259 |
+| Arm 4, r3d_18, seed 1 | 5 | 10 | 0.7946 | 0.8000 | -0.0053 | 0.0170 |
+| Arm 4, r3d_18, seed 2 | 8 | 13 | 0.7765 | 0.7734 | +0.0031 | 0.0123 |
+| Arm 4, r3d_18, seed 3 | 5 | 10 | 0.7970 | 0.7992 | -0.0022 | 0.0221 |
+| mean over twelve runs |  |  |  |  | -0.0053 |  |
+| sd over twelve runs |  |  |  |  | 0.0058 |  |
+
+### Table A1. Appendix run table
+
+Every run of the matrix and of the from-scratch baseline, harness strings. init: pretrained (ImageNet or Kinetics weights) or scratch. flip: constant, every training tubelet flipped, the defect fixed in `008b7bf`; coin-toss, hflip_p honoured; read from `reports/matrix_results.txt` and `reports/scratch/matrix_results.txt`. best and stop are the selected and stopping epochs. **subset AP is on the original computation**, since per-epoch subset scores were not saved; **full AP is grouped**, from the training-pass validation file. train_s is the sum of per-epoch training time from `epochs.csv`, excluding subset evaluation and the full pass (`reports/wall_clock.md`). The schedule steps at epochs 10 and 20.
+
+| arm | seed | init | flip | best | stop | subset AP | full AP | train_s |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2d_single | 1 | pretrained | constant | 4 | 9 | 0.7098 | 0.7160 | 288 |
+| 2d_single | 2 | pretrained | constant | 1 | 6 | 0.7649 | 0.7708 | 193 |
+| 2d_single | 3 | pretrained | constant | 1 | 6 | 0.7292 | 0.7323 | 196 |
+| 2d_tframe_logitavg | 1 | pretrained | constant | 9 | 14 | 0.6821 | 0.6827 | 3143 |
+| 2d_tframe_logitavg | 2 | pretrained | constant | 1 | 6 | 0.7599 | 0.7683 | 1342 |
+| 2d_tframe_logitavg | 3 | pretrained | constant | 1 | 6 | 0.7431 | 0.7510 | 1342 |
+| tsm | 1 | pretrained | constant | 7 | 12 | 0.7524 | 0.7533 | 3412 |
+| tsm | 2 | pretrained | constant | 1 | 6 | 0.7856 | 0.7877 | 1700 |
+| tsm | 3 | pretrained | constant | 1 | 6 | 0.7934 | 0.7975 | 1700 |
+| r3d_18 | 1 | pretrained | constant | 5 | 10 | 0.7946 | 0.8000 | 15367 |
+| r3d_18 | 2 | pretrained | constant | 8 | 13 | 0.7765 | 0.7734 | 19810 |
+| r3d_18 | 3 | pretrained | constant | 5 | 10 | 0.7970 | 0.7992 | 15357 |
+| 2d_single | 1 | scratch | constant | 7 | 12 | 0.7684 | 0.7651 | 396 |
+| 2d_single | 2 | scratch | constant | 8 | 13 | 0.7706 | 0.7707 | 422 |
+| 2d_single | 3 | scratch | constant | 4 | 9 | 0.7369 | 0.7357 | 292 |
+| 2d_tframe_logitavg | 1 | scratch | constant | 4 | 9 | 0.6888 | 0.6826 | 2020 |
+| 2d_tframe_logitavg | 2 | scratch | constant | 8 | 13 | 0.7154 | 0.7136 | 2902 |
+| 2d_tframe_logitavg | 3 | scratch | constant | 7 | 12 | 0.6898 | 0.6877 | 2678 |
+| tsm | 1 | scratch | constant | 9 | 14 | 0.7956 | 0.7954 | 3980 |
+| tsm | 2 | scratch | constant | 12 | 17 | 0.7877 | 0.7903 | 4814 |
+| tsm | 3 | scratch | constant | 6 | 11 | 0.7873 | 0.7865 | 3109 |
+| r3d_18 | 1 | scratch | coin-toss | 16 | 21 | 0.7978 | 0.8036 | 32311 |
+| r3d_18 | 2 | scratch | coin-toss | 9 | 14 | 0.7881 | 0.7885 | 21521 |
+| r3d_18 | 3 | scratch | coin-toss | 19 | 24 | 0.7853 | 0.7848 | 36838 |
+
+### Table A2. Grouped AP per run, pooled and per scene
+
+Harness strings. Grouped AP to four places. Validation values are from the training pass: the full uncapped validation pass that `tools/train_arm.py` runs once at each run's selected checkpoint (`runs*/<tag>/val_scores.npz`), the pass on which the operating thresholds were selected. Test values are from the single test pass of 4 September 2026 (`reports/test_final_scores.npz`), taken from `reports/tie_robust_ap.csv`. No test pass exists for the from-scratch runs. These are the displayed inputs of the means and standard deviations in Tables R3, R5 and R8.
+
+| run | init | val pooled | val fisheye | val industrial | val meadow | test pooled | test fisheye | test industrial | test meadow |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2d_single_seed1 | pretrained | 0.7160 | 0.4653 | 0.9417 | 0.5451 | 0.7323 | 0.9344 | 0.6279 | 0.9007 |
+| 2d_single_seed2 | pretrained | 0.7708 | 0.4636 | 0.9658 | 0.6665 | 0.7638 | 0.9343 | 0.6743 | 0.9043 |
+| 2d_single_seed3 | pretrained | 0.7323 | 0.4658 | 0.9569 | 0.5743 | 0.7721 | 0.9344 | 0.6945 | 0.8993 |
+| 2d_tframe_logitavg_seed1 | pretrained | 0.6827 | 0.4621 | 0.9734 | 0.4580 | 0.6361 | 0.9344 | 0.5079 | 0.8428 |
+| 2d_tframe_logitavg_seed2 | pretrained | 0.7683 | 0.4660 | 0.9756 | 0.5685 | 0.7144 | 0.9344 | 0.6126 | 0.8838 |
+| 2d_tframe_logitavg_seed3 | pretrained | 0.7510 | 0.4656 | 0.9774 | 0.4986 | 0.7094 | 0.9344 | 0.6042 | 0.8684 |
+| tsm_seed1 | pretrained | 0.7533 | 0.4664 | 0.9599 | 0.5976 | 0.7098 | 0.9344 | 0.5785 | 0.9114 |
+| tsm_seed2 | pretrained | 0.7877 | 0.4663 | 0.9712 | 0.6509 | 0.7405 | 0.9344 | 0.6329 | 0.8995 |
+| tsm_seed3 | pretrained | 0.7975 | 0.4663 | 0.9763 | 0.6720 | 0.7592 | 0.9344 | 0.6694 | 0.8949 |
+| r3d_18_seed1 | pretrained | 0.8000 | 0.4658 | 0.9496 | 0.7513 | 0.8193 | 0.9322 | 0.7646 | 0.9200 |
+| r3d_18_seed2 | pretrained | 0.7734 | 0.4663 | 0.9092 | 0.7420 | 0.8062 | 0.9341 | 0.7504 | 0.9186 |
+| r3d_18_seed3 | pretrained | 0.7992 | 0.4661 | 0.9562 | 0.7419 | 0.8155 | 0.9340 | 0.7663 | 0.9142 |
+| 2d_single_seed1 | scratch | 0.7651 | 0.4470 | 0.9728 | 0.5996 | no test pass | no test pass | no test pass | no test pass |
+| 2d_single_seed2 | scratch | 0.7707 | 0.3972 | 0.9738 | 0.6205 | no test pass | no test pass | no test pass | no test pass |
+| 2d_single_seed3 | scratch | 0.7357 | 0.4126 | 0.9745 | 0.5554 | no test pass | no test pass | no test pass | no test pass |
+| 2d_tframe_logitavg_seed1 | scratch | 0.6826 | 0.3417 | 0.9733 | 0.4009 | no test pass | no test pass | no test pass | no test pass |
+| 2d_tframe_logitavg_seed2 | scratch | 0.7136 | 0.2964 | 0.9741 | 0.4604 | no test pass | no test pass | no test pass | no test pass |
+| 2d_tframe_logitavg_seed3 | scratch | 0.6877 | 0.2657 | 0.9754 | 0.3778 | no test pass | no test pass | no test pass | no test pass |
+| tsm_seed1 | scratch | 0.7954 | 0.4150 | 0.9775 | 0.6855 | no test pass | no test pass | no test pass | no test pass |
+| tsm_seed2 | scratch | 0.7903 | 0.4473 | 0.9775 | 0.6655 | no test pass | no test pass | no test pass | no test pass |
+| tsm_seed3 | scratch | 0.7865 | 0.4319 | 0.9772 | 0.6463 | no test pass | no test pass | no test pass | no test pass |
+| r3d_18_seed1 | scratch | 0.8036 | 0.4508 | 0.9757 | 0.6865 | no test pass | no test pass | no test pass | no test pass |
+| r3d_18_seed2 | scratch | 0.7885 | 0.4503 | 0.9703 | 0.6658 | no test pass | no test pass | no test pass | no test pass |
+| r3d_18_seed3 | scratch | 0.7848 | 0.4396 | 0.9751 | 0.6500 | no test pass | no test pass | no test pass | no test pass |
+
+| table | derived cells | not reproducing |
+| --- | ---: | ---: |
+| T1 | 8 | 0 |
+| T2 | 12 | 1 |
+| T3 | 36 | 7 |
+| T4 | 12 | 1 |
+| T5 | 36 | 7 |
+| T6 | 16 | 3 |
+| T7 | 8 | 0 |
+| T8 | 48 | 5 |
+| T9 | 26 | 3 |
+
+27 of 202 derived cells do not reproduce from their displayed inputs at the last digit. Each is listed with the value its displayed inputs give.
+
+| table | row | column | displayed | from displayed inputs | displayed inputs |
+| --- | --- | --- | ---: | ---: | --- |
+| T2 | Arm 4, r3d_18 | sd | 0.0152 | 0.0151 | 0.8000 ; 0.7734 ; 0.7992 |
+| T3 | Arm 1, 2d_single | fisheye sd | 0.0011 | 0.0012 | 0.4653 ; 0.4636 ; 0.4658 |
+| T3 | Arm 2, 2d_tframe_logitavg | industrial ceiling minus mean | 0.0027 | 0.0026 | 0.9781 ; 0.9755 |
+| T3 | Arm 2, 2d_tframe_logitavg | meadow ceiling minus mean | 0.2970 | 0.2969 | 0.8053 ; 0.5084 |
+| T3 | Arm 3, tsm | fisheye mean | 0.4664 | 0.4663 | 0.4664 ; 0.4663 ; 0.4663 |
+| T3 | Arm 3, tsm | fisheye sd | 0.0000 | 0.0001 | 0.4664 ; 0.4663 ; 0.4663 |
+| T3 | Arm 3, tsm | fisheye ceiling minus mean | 0.0001 | 0.0000 | 0.4664 ; 0.4664 |
+| T3 | Arm 4, r3d_18 | industrial sd | 0.0255 | 0.0254 | 0.9496 ; 0.9092 ; 0.9562 |
+| T4 | Arm 4, r3d_18 | sd | 0.0068 | 0.0067 | 0.8193 ; 0.8062 ; 0.8155 |
+| T5 | Arm 1, 2d_single | fisheye sd | 0.0000 | 0.0001 | 0.9344 ; 0.9343 ; 0.9344 |
+| T5 | Arm 1, 2d_single | fisheye ceiling minus mean | 0.0001 | 0.0000 | 0.9344 ; 0.9344 |
+| T5 | Arm 1, 2d_single | industrial sd | 0.0342 | 0.0341 | 0.6279 ; 0.6743 ; 0.6945 |
+| T5 | Arm 3, tsm | industrial ceiling minus mean | 0.2425 | 0.2426 | 0.8695 ; 0.6269 |
+| T5 | Arm 3, tsm | meadow ceiling minus mean | 0.0296 | 0.0297 | 0.9316 ; 0.9019 |
+| T5 | Arm 4, r3d_18 | fisheye sd | 0.0010 | 0.0011 | 0.9322 ; 0.9341 ; 0.9340 |
+| T5 | Arm 4, r3d_18 | industrial ceiling minus mean | 0.1090 | 0.1091 | 0.8695 ; 0.7604 |
+| T6 | Arm 3, tsm | fisheye test minus val | +0.4681 | +0.4680 | 0.9344 ; 0.4664 |
+| T6 | Arm 3, tsm | meadow test minus val | +0.2618 | +0.2617 | 0.9019 ; 0.6402 |
+| T6 | Arm 4, r3d_18 | fisheye test minus val | +0.4674 | +0.4673 | 0.9334 ; 0.4661 |
+| T8 | Arm 1, 2d_single | meadow scratch | 0.5919 | 0.5918 | 0.5996 ; 0.6205 ; 0.5554 |
+| T8 | Arm 2, 2d_tframe_logitavg | meadow pretrained minus scratch | +0.0953 | +0.0954 | 0.5084 ; 0.4130 |
+| T8 | Arm 3, tsm | pooled pretrained minus scratch | -0.0113 | -0.0112 | 0.7795 ; 0.7907 |
+| T8 | Arm 3, tsm | fisheye pretrained | 0.4664 | 0.4663 | 0.4664 ; 0.4663 ; 0.4663 |
+| T8 | Arm 4, r3d_18 | meadow pretrained minus scratch | +0.0776 | +0.0777 | 0.7451 ; 0.6674 |
+| T9 | Arm 2, 2d_tframe_logitavg, seed 3 | plateau spread | 0.0235 | 0.0236 | 0.6633 ; 0.6806 ; 0.6979 ; 0.6962 ; 0.7269 |
+| T9 | Arm 3, tsm, seed 3 | plateau spread | 0.0259 | 0.0260 | 0.7628 ; 0.7318 ; 0.6992 ; 0.7588 ; 0.7495 |
+| T9 | Arm 4, r3d_18, seed 1 | subset minus full | -0.0053 | -0.0054 | 0.7946 ; 0.8000 |
+
+11 of 32 arm-level cells of the two committed matrix reports differ at four places when recomputed with grouped AP.
+
+| committed report | cell | arm | committed, original computation | grouped | |
+| --- | --- | --- | ---: | ---: | --- |
+| `reports/matrix_results.txt` | val pooled, mean +/- sd | 2d_single | 0.7397 +/- 0.0281 | 0.7397 +/- 0.0281 | same |
+| `reports/matrix_results.txt` | val fisheye, mean | 2d_single | 0.4649 | 0.4649 | same |
+| `reports/matrix_results.txt` | val industrial, mean | 2d_single | 0.9548 | 0.9548 | same |
+| `reports/matrix_results.txt` | val meadow, mean | 2d_single | 0.5953 | 0.5953 | same |
+| `reports/matrix_results.txt` | val pooled, mean +/- sd | 2d_tframe_logitavg | 0.7407 +/- 0.0340 | 0.7340 +/- 0.0453 | differs |
+| `reports/matrix_results.txt` | val fisheye, mean | 2d_tframe_logitavg | 0.4654 | 0.4646 | differs |
+| `reports/matrix_results.txt` | val industrial, mean | 2d_tframe_logitavg | 0.9755 | 0.9755 | same |
+| `reports/matrix_results.txt` | val meadow, mean | 2d_tframe_logitavg | 0.5140 | 0.5084 | differs |
+| `reports/matrix_results.txt` | val pooled, mean +/- sd | tsm | 0.7795 +/- 0.0232 | 0.7795 +/- 0.0232 | same |
+| `reports/matrix_results.txt` | val fisheye, mean | tsm | 0.4664 | 0.4664 | same |
+| `reports/matrix_results.txt` | val industrial, mean | tsm | 0.9691 | 0.9691 | same |
+| `reports/matrix_results.txt` | val meadow, mean | tsm | 0.6401 | 0.6402 | differs |
+| `reports/matrix_results.txt` | val pooled, mean +/- sd | r3d_18 | 0.7909 +/- 0.0151 | 0.7909 +/- 0.0152 | differs |
+| `reports/matrix_results.txt` | val fisheye, mean | r3d_18 | 0.4661 | 0.4661 | same |
+| `reports/matrix_results.txt` | val industrial, mean | r3d_18 | 0.9383 | 0.9383 | same |
+| `reports/matrix_results.txt` | val meadow, mean | r3d_18 | 0.7450 | 0.7451 | differs |
+| `reports/scratch/matrix_results.txt` | val pooled, mean +/- sd | 2d_single | 0.7572 +/- 0.0188 | 0.7572 +/- 0.0188 | same |
+| `reports/scratch/matrix_results.txt` | val fisheye, mean | 2d_single | 0.4189 | 0.4189 | same |
+| `reports/scratch/matrix_results.txt` | val industrial, mean | 2d_single | 0.9737 | 0.9737 | same |
+| `reports/scratch/matrix_results.txt` | val meadow, mean | 2d_single | 0.5919 | 0.5919 | same |
+| `reports/scratch/matrix_results.txt` | val pooled, mean +/- sd | 2d_tframe_logitavg | 0.6950 +/- 0.0166 | 0.6946 +/- 0.0166 | differs |
+| `reports/scratch/matrix_results.txt` | val fisheye, mean | 2d_tframe_logitavg | 0.3009 | 0.3013 | differs |
+| `reports/scratch/matrix_results.txt` | val industrial, mean | 2d_tframe_logitavg | 0.9743 | 0.9743 | same |
+| `reports/scratch/matrix_results.txt` | val meadow, mean | 2d_tframe_logitavg | 0.4135 | 0.4130 | differs |
+| `reports/scratch/matrix_results.txt` | val pooled, mean +/- sd | tsm | 0.7907 +/- 0.0044 | 0.7907 +/- 0.0044 | same |
+| `reports/scratch/matrix_results.txt` | val fisheye, mean | tsm | 0.4314 | 0.4314 | same |
+| `reports/scratch/matrix_results.txt` | val industrial, mean | tsm | 0.9774 | 0.9774 | same |
+| `reports/scratch/matrix_results.txt` | val meadow, mean | tsm | 0.6658 | 0.6658 | same |
+| `reports/scratch/matrix_results.txt` | val pooled, mean +/- sd | r3d_18 | 0.7929 +/- 0.0098 | 0.7923 +/- 0.0099 | differs |
+| `reports/scratch/matrix_results.txt` | val fisheye, mean | r3d_18 | 0.4471 | 0.4469 | differs |
+| `reports/scratch/matrix_results.txt` | val industrial, mean | r3d_18 | 0.9737 | 0.9737 | same |
+| `reports/scratch/matrix_results.txt` | val meadow, mean | r3d_18 | 0.6674 | 0.6674 | same |

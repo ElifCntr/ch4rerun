@@ -35,3 +35,16 @@
   Purpose: establish whether gopro_004 (test) and gopro_005 (val) are one
   recording occasion, the two being singleton sessions in the committed split.
   Artefacts: reports/fisheye_session/.
+
+2026-11-28  tools/tie_robust_ap.py, committed at e5a2200
+  Read of an existing test score file. Purpose: tie-robust AP recomputation.
+  Read reports/test_final_scores.npz, the per-proposal scores, labels and
+  scenes written by the single test pass of 4 September, together with the
+  committed reports/test_final_results.json, to recompute each run's test AP
+  under grouped and tie-ordered treatments and to recompute the test TP and FP
+  at each run's committed threshold.
+  No test video was decoded and no annotation file was opened. No model was
+  run. No threshold and no checkpoint was reselected; every committed
+  threshold, AP and at_threshold count was asserted equal to its committed
+  value before anything was reported. Artefacts: reports/tie_robust_ap.md,
+  reports/tie_robust_ap.csv, reports/tie_robust_thresholds.csv.

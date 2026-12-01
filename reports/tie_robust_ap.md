@@ -15,6 +15,11 @@ Reproduce with `python tools/tie_robust_ap.py`. Unit tests:
 - `reports/tie_robust_thresholds.csv`, threshold selection under each tie
   treatment, with test TP and FP at each candidate threshold
 
+Sections 6 and 7 were added on 1 December 2026 from validation files only.
+Reproduce with `python tools/tie_robust_val_extra.py`, which reads no test
+file. Artefacts: `reports/tie_robust_val_extra.log`,
+`reports/tie_robust_flipfix.csv` and `reports/tie_robust_meadow_videos.csv`.
+
 ## Scope: which runs and which files
 
 There are 24 runs: the 12 pretrained runs in `runs/` and the 12 from-scratch
@@ -34,8 +39,8 @@ selected on the training-pass file (`tools/evaluate_final.py:235`, `:253-254`).
 
 **Unavailable: test AP for the 12 scratch runs.** No test score file exists
 for them, because the single test pass scored the pretrained checkpoints
-only. The probe `runs_flipfix/2d_single_seed2` is not one of the 24 and is not
-included.
+only. The probe `runs_flipfix/2d_single_seed2` is not one of the 24; it is
+reported separately in section 6, from its own training-pass score file.
 
 ## 1. What the score files store
 
@@ -483,3 +488,124 @@ ties were ordered by evaluation order in the same way. The selection rule is
 tie order.** The per-epoch subset scores were not saved; only the subset AP
 in each `epochs.csv` survives, so the subset AP cannot be recomputed under
 other tie treatments from existing files.
+
+## 6. The flip-fix probe
+
+Validation scores exist for the probe: `runs_flipfix/2d_single_seed2/val_scores.npz`,
+written by `tools/train_arm.py` at its selected checkpoint (epoch 1, per
+`runs/log_flipfix.txt`). No test score file exists for it. The committed AP
+in `runs_flipfix/2d_single_seed2/summary.json` was reproduced exactly, pooled
+and per scene, before the table below was computed.
+
+Tie treatment does not move the probe's AP at the fourth decimal place in any
+scope. Grouped AP equals the committed AP to six decimal places, pooled and in
+every scene, and the widest tie-order range is 0.000001, pooled.
+
+| scope | evaluated boxes | committed | grouped | ties positives first | ties negatives first | grouped minus committed | bound spread |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| all | 5242 | 0.752240 | 0.752240 | 0.752241 | 0.752240 | -0.000000 | 0.000001 |
+| gopro_fisheye | 804 | 0.465062 | 0.465062 | 0.465062 | 0.465062 | -0.000000 | 0.000000 |
+| industrial | 2517 | 0.959077 | 0.959077 | 0.959077 | 0.959077 | +0.000000 | 0.000000 |
+| meadow | 1921 | 0.662689 | 0.662689 | 0.662689 | 0.662689 | +0.000000 | 0.000000 |
+
+## 7. Validation meadow per video
+
+Twelve pretrained runs, training-pass validation files (`runs/<tag>/val_scores.npz`),
+grouped AP throughout. For each meadow video, AP uses that video's proposals
+and its evaluated boxes as the denominator, so unproposed boxes in the video
+count against recall exactly as they do in the scene figure. The
+leave-one-out figures drop one video's proposals and its evaluated boxes
+together. Evaluated boxes per video are `counted_in_window` in
+`reports/window_exclusions.csv` and sum to the committed meadow n_gt of 1,921
+for every run; the committed meadow AP of every run was reproduced exactly
+before anything below was computed. The "all four" and "none left out" rows
+are the scene-level grouped AP and agree with `reports/tie_robust_ap.csv`.
+Means and sample standard deviations are over the three seeds and are
+computed from unrounded values.
+
+AP restricted to one video is not a component of the scene AP: the scene
+ranking interleaves the four videos' proposals, so neither the per-video nor
+the leave-one-out figures sum or average to the scene figure.
+
+What the tables show, descriptively. `GOPR5843_002` has a proposal ceiling of
+0.3033, and every run's grouped AP on it lies between 0.2046 and 0.2933.
+Leaving it out raises every arm's mean meadow AP. In every one of the nine
+scopes (the scene, each video alone, and each leave-one-out), the lowest Arm 4
+seed is above the highest seed of Arms 1 to 3; the last table below states
+the two values per scope. The ordering of Arms 1 to 3 is not stable across
+scopes: Arm 2's mean is above Arm 1's with `GOPR5843_005` left out and on
+`GOPR5846_002` alone, and below it in every other scope.
+
+### Evaluated boxes and proposal ceiling per video
+
+| video | evaluated boxes | proposals labelled positive | ceiling |
+| --- | ---: | ---: | ---: |
+| GOPR5843_002 | 389 | 118 | 0.3033 |
+| GOPR5843_005 | 524 | 480 | 0.9160 |
+| GOPR5846_002 | 629 | 580 | 0.9221 |
+| GOPR5846_005 | 379 | 369 | 0.9736 |
+| meadow, all four | 1921 | 1547 | 0.8053 |
+
+### Grouped AP, each video alone
+
+| arm | scope | seed 1 | seed 2 | seed 3 | mean | sd |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Arm 1 (2d_single) | all four | 0.5451 | 0.6665 | 0.5743 | 0.5953 | 0.0634 |
+| Arm 1 (2d_single) | GOPR5843_002 | 0.2535 | 0.2625 | 0.2046 | 0.2402 | 0.0312 |
+| Arm 1 (2d_single) | GOPR5843_005 | 0.7657 | 0.8686 | 0.7857 | 0.8067 | 0.0546 |
+| Arm 1 (2d_single) | GOPR5846_002 | 0.4493 | 0.6915 | 0.5598 | 0.5669 | 0.1212 |
+| Arm 1 (2d_single) | GOPR5846_005 | 0.9093 | 0.9396 | 0.9009 | 0.9166 | 0.0204 |
+| Arm 2 (2d_tframe_logitavg) | all four | 0.4580 | 0.5685 | 0.4986 | 0.5084 | 0.0559 |
+| Arm 2 (2d_tframe_logitavg) | GOPR5843_002 | 0.2121 | 0.2466 | 0.2403 | 0.2330 | 0.0183 |
+| Arm 2 (2d_tframe_logitavg) | GOPR5843_005 | 0.4830 | 0.6140 | 0.6321 | 0.5764 | 0.0814 |
+| Arm 2 (2d_tframe_logitavg) | GOPR5846_002 | 0.4747 | 0.7364 | 0.4936 | 0.5682 | 0.1459 |
+| Arm 2 (2d_tframe_logitavg) | GOPR5846_005 | 0.8710 | 0.8865 | 0.8100 | 0.8558 | 0.0405 |
+| Arm 3 (tsm) | all four | 0.5976 | 0.6509 | 0.6720 | 0.6402 | 0.0383 |
+| Arm 3 (tsm) | GOPR5843_002 | 0.2378 | 0.2467 | 0.2512 | 0.2452 | 0.0068 |
+| Arm 3 (tsm) | GOPR5843_005 | 0.8701 | 0.8526 | 0.8312 | 0.8513 | 0.0195 |
+| Arm 3 (tsm) | GOPR5846_002 | 0.4803 | 0.6494 | 0.7444 | 0.6247 | 0.1338 |
+| Arm 3 (tsm) | GOPR5846_005 | 0.9356 | 0.9118 | 0.9144 | 0.9206 | 0.0130 |
+| Arm 4 (r3d_18) | all four | 0.7513 | 0.7420 | 0.7419 | 0.7451 | 0.0054 |
+| Arm 4 (r3d_18) | GOPR5843_002 | 0.2890 | 0.2753 | 0.2933 | 0.2859 | 0.0094 |
+| Arm 4 (r3d_18) | GOPR5843_005 | 0.8997 | 0.8836 | 0.8827 | 0.8887 | 0.0096 |
+| Arm 4 (r3d_18) | GOPR5846_002 | 0.8396 | 0.8577 | 0.8188 | 0.8387 | 0.0194 |
+| Arm 4 (r3d_18) | GOPR5846_005 | 0.9687 | 0.9651 | 0.9562 | 0.9633 | 0.0064 |
+
+### Grouped AP, meadow with one video left out
+
+| arm | scope | seed 1 | seed 2 | seed 3 | mean | sd |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Arm 1 (2d_single) | none left out | 0.5451 | 0.6665 | 0.5743 | 0.5953 | 0.0634 |
+| Arm 1 (2d_single) | without GOPR5843_002 | 0.6571 | 0.7957 | 0.7030 | 0.7186 | 0.0706 |
+| Arm 1 (2d_single) | without GOPR5843_005 | 0.4632 | 0.5951 | 0.4976 | 0.5186 | 0.0684 |
+| Arm 1 (2d_single) | without GOPR5846_002 | 0.6136 | 0.6825 | 0.6132 | 0.6364 | 0.0399 |
+| Arm 1 (2d_single) | without GOPR5846_005 | 0.4655 | 0.6024 | 0.4977 | 0.5219 | 0.0716 |
+| Arm 2 (2d_tframe_logitavg) | none left out | 0.4580 | 0.5685 | 0.4986 | 0.5084 | 0.0559 |
+| Arm 2 (2d_tframe_logitavg) | without GOPR5843_002 | 0.5240 | 0.6532 | 0.5677 | 0.5816 | 0.0657 |
+| Arm 2 (2d_tframe_logitavg) | without GOPR5843_005 | 0.4875 | 0.6158 | 0.4978 | 0.5337 | 0.0713 |
+| Arm 2 (2d_tframe_logitavg) | without GOPR5846_002 | 0.4580 | 0.5365 | 0.5272 | 0.5072 | 0.0429 |
+| Arm 2 (2d_tframe_logitavg) | without GOPR5846_005 | 0.3894 | 0.5109 | 0.4380 | 0.4461 | 0.0612 |
+| Arm 3 (tsm) | none left out | 0.5976 | 0.6509 | 0.6720 | 0.6402 | 0.0383 |
+| Arm 3 (tsm) | without GOPR5843_002 | 0.7268 | 0.7604 | 0.7900 | 0.7591 | 0.0316 |
+| Arm 3 (tsm) | without GOPR5843_005 | 0.4941 | 0.5893 | 0.6245 | 0.5693 | 0.0675 |
+| Arm 3 (tsm) | without GOPR5846_002 | 0.6646 | 0.6631 | 0.6619 | 0.6632 | 0.0013 |
+| Arm 3 (tsm) | without GOPR5846_005 | 0.5162 | 0.5977 | 0.6185 | 0.5775 | 0.0541 |
+| Arm 4 (r3d_18) | none left out | 0.7513 | 0.7420 | 0.7419 | 0.7451 | 0.0054 |
+| Arm 4 (r3d_18) | without GOPR5843_002 | 0.8905 | 0.8885 | 0.8719 | 0.8836 | 0.0102 |
+| Arm 4 (r3d_18) | without GOPR5843_005 | 0.6932 | 0.6905 | 0.6915 | 0.6917 | 0.0013 |
+| Arm 4 (r3d_18) | without GOPR5846_002 | 0.7240 | 0.7071 | 0.7126 | 0.7146 | 0.0087 |
+| Arm 4 (r3d_18) | without GOPR5846_005 | 0.6974 | 0.6845 | 0.6892 | 0.6904 | 0.0065 |
+
+### Arm 4 lowest seed against the highest seed of Arms 1-3
+
+| scope | Arm 4 lowest seed | Arms 1-3 highest seed | Arm 4 lowest is higher |
+| --- | ---: | ---: | ---: |
+| meadow | 0.7419 | 0.6720 | yes |
+| GOPR5843_002 | 0.2753 | 0.2625 | yes |
+| GOPR5843_005 | 0.8827 | 0.8701 | yes |
+| GOPR5846_002 | 0.8188 | 0.7444 | yes |
+| GOPR5846_005 | 0.9562 | 0.9396 | yes |
+| without GOPR5843_002 | 0.8719 | 0.7957 | yes |
+| without GOPR5843_005 | 0.6905 | 0.6245 | yes |
+| without GOPR5846_002 | 0.7071 | 0.6825 | yes |
+| without GOPR5846_005 | 0.6845 | 0.6185 | yes |
